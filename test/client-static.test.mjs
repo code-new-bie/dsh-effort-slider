@@ -158,3 +158,18 @@ test('model affordance, Fast palette and native team row are visually coherent',
   assert.match(source,/team-switch::after\{content:'';position:absolute;inset:0;/)
   assert.match(source,/popup\{[^}]*linear-gradient\(var\(--dsw-specific-menu,transparent\),var\(--dsw-specific-menu,transparent\)\),var\(--dsw-alias-bg-layer-2,#24262d\)/)
 })
+
+test('DSH version declarations retain the minimum without a per-release ceiling', () => {
+  const readJson = name => JSON.parse(fs.readFileSync(path.join(here, '..', name), 'utf8'))
+  const pkg = readJson('package.json')
+  const manifest = readJson('dsh.plugin.json')
+  const lock = readJson('package-lock.json')
+  const root = lock.packages['']
+  const minimum = '>=0.3.0-rc.5'
+  assert.equal(pkg.engines.dsh, minimum)
+  assert.equal(manifest.engines.dsh, minimum)
+  assert.equal(root.engines.dsh, minimum)
+  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh-typert-protocol'], minimum)
+  assert.equal(root.peerDependencies['@deepseek-ai/dsh-typert-protocol'], minimum)
+  for (const version of [manifest.version, lock.version, root.version]) assert.equal(version, pkg.version)
+})

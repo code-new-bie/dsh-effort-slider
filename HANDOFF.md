@@ -1,8 +1,8 @@
-# HANDOFF · dsh-effort-slider 0.2.28
+# HANDOFF · dsh-effort-slider 0.2.29
 
 ## 适配范围
 
-本版扩展兼容范围至 DSH 0.4.0-rc.1；保留现有滑杆、共享模型目录、动画、Max 和合成 Ultra、Fast。不是更高的模型档位或加速 API，不提升额度。真实 Windows Desktop 验收和付费推理性能测试不在本地测试证明范围内。
+本版取消宿主兼容版本上限，要求 DSH ≥ 0.3.0-rc.5；更高版本开放加载不代表其 API 已验收。保留现有滑杆、共享模型目录、动画、Max 和合成 Ultra、Fast。不是更高的模型档位或加速 API，不提升额度。真实 Windows Desktop 验收和付费推理性能测试不在本地测试证明范围内。
 
 ## 实现与风险边界
 
